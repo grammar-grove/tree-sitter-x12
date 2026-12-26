@@ -1,0 +1,48 @@
+==================
+Apostrophes, quotes and plus signs
+==================
+
+N1*ST*O'BRIEN "NORTH" DOCK+2~
+
+---
+
+(source_file
+  (segment
+    (segment_header)
+    (element_separator)
+    (alphanumeric)
+    (element_separator)
+    (alphanumeric)
+    (segment_separator)))
+
+==================
+Braces, pipes and national characters
+==================
+
+MSG*{A|B} `Ā ÉCOLE [C] \ ^~
+
+---
+
+(source_file
+  (segment
+    (segment_header)
+    (element_separator)
+    (alphanumeric)
+    (segment_separator)))
+
+==================
+Composite elements
+==================
+
+SV1*HC:99213:25*40>UN~
+
+---
+
+(source_file
+  (segment
+    (segment_header)
+    (element_separator)
+    (alphanumeric)
+    (element_separator)
+    (alphanumeric)
+    (segment_separator)))

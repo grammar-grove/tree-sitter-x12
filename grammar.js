@@ -19,8 +19,9 @@ module.exports = grammar({
     segment_separator: ($) => seq("~", optional("\n")),
 
     numeric: ($) => /[0-9\.]+/,
-    // NOTE(hugginsio): this might not be all supported special characters
-    alphanumeric: ($) => /[A-Za-z0-9!@#$%&(),-_\.\s]+/,
+    // The X12 character sets allow every printable character but the delimiters in use: apostrophes,
+    // quotes and `+` are in the basic set, and data may use national characters.
+    alphanumeric: ($) => /[^*~]+/,
 
     segment: ($) =>
       seq(

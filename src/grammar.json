@@ -48,7 +48,7 @@
     },
     "alphanumeric": {
       "type": "PATTERN",
-      "value": "[A-Za-z0-9!@#$%&(),-_\\.\\s]+"
+      "value": "[^*~]+"
     },
     "segment": {
       "type": "SEQ",
@@ -110,5 +110,6 @@
   "precedences": [],
   "externals": [],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }

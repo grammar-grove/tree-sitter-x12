@@ -1,26 +1,52 @@
 # tree-sitter-x12
 
-A [tree-sitter] grammar for EDI X12.
+[![CI](https://github.com/grammar-grove/tree-sitter-x12/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-x12/actions/workflows/ci.yml)
 
-This grammar does not validate the content or structure of the EDI document. It's really just meant to enable basic highlighting support in your favorite text editors.
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for EDI X12, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-If you do need to validate the content and structure of an EDI document, I would highly recommend the [Stedi EDI Inspector].
+## Origin
 
-## Preview
+Forked from [hugginsio/tree-sitter-x12](https://github.com/hugginsio/tree-sitter-x12) and detached from its fork network.
+Upstream changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced
+commit.
 
-![Highlighting Preview](img/x12.png)
+"X12" is a trademark of X12 Incorporated. This grammar is not endorsed by, sponsored by, or affiliated with X12
+Incorporated or ASC X12.
 
-## Editors
+## Use
 
-The following editors support EDI X12 using this grammar:
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-- [Zed](https://zed.dev) via [hugginsio/zed-edi](https://github.com/hugginsio/zed-edi)
+## Known limitations
 
-## Legal
+The grammar splits a document into segments and elements for highlighting; it does not validate content or structure.
 
-"X12" is a trademark of X12 Incorporated. The `tree-sitter-x12` grammar is not endorsed by, sponsored by, or affiliated with X12 Incorporated or ASC X12. My use of these names (and brands) is for identification purposes only, and does not imply any such endorsement, sponsorship, or affiliation.
+- The delimiters are fixed: `*` between elements and `~` after a segment. Delimiters declared differently in the ISA
+  header, a newline terminator included, are not read.
+- `>` is a `component_element_separator` only when it is the whole last element of a segment (ISA16); an element that is
+  just `>` anywhere else is a parse error.
+- Composite and repeated elements are not split: `HC>99213` is one `alphanumeric` node.
+- Binary segments (`BIN`, `BDS`) whose data holds `*` or `~` are split at those characters.
 
-<!-- Links -->
+## Develop
 
-[tree-sitter]: https://github.com/tree-sitter/tree-sitter
-[Stedi EDI Inspector]: https://www.stedi.com/edi/inspector
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE) for the changes made in Grammar Grove. The upstream grammar is under
+[BSD-3-Clause](LICENSE-BSD-3-Clause).
